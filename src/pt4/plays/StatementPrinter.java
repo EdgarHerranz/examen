@@ -11,18 +11,16 @@ public class StatementPrinter {
         int volumeCredits = 0;
         String result = String.format("Statement for %s\n", invoice.customer);
 
-        NumberFormat frmt = NumberFormat.getCurrencyInstance(Locale.US);
-
         for (var perf : invoice.performances) {
             var play = plays.get(perf.playID);
             var thisAmount = calculateAmount(perf, play);
             volumeCredits += calculateVolumeCredits(perf, play);
 
-            result += String.format("  %s: %s (%s seats)\n", play.name, frmt.format(thisAmount / 100), perf.audience);
+            result += formatPerformanceLine(perf, play, thisAmount);
             totalAmount += thisAmount;
         }
 
-        result += String.format("Amount owed is %s\n", frmt.format(totalAmount / 100));
+        result += String.format("Amount owed is %s\n", NumberFormat.getCurrencyInstance(Locale.US).format(totalAmount / 100));
         result += String.format("You earned %s credits\n", volumeCredits);
         return result;
     }
@@ -55,4 +53,8 @@ public class StatementPrinter {
         return credits;
     }
 
+    private String formatPerformanceLine(Performance perf, Play play, int thisAmount) {
+        NumberFormat frmt = NumberFormat.getCurrencyInstance(Locale.US);
+        return String.format("  %s: %s (%s seats)\n", play.name, frmt.format(thisAmount / 100), perf.audience);
+    }
 }
