@@ -15,17 +15,21 @@ public class ExpenseReport {
             mealExpenses += (expense.type == ExpenseType.DINNER || expense.type == ExpenseType.BREAKFAST) ? expense.amount : 0;
             total += expense.amount;
 
-            String expenseName = getExpenseName(expense.type);
-
-            if (isMealOverLimit(expense)) {
-                System.out.println(expenseName + "\t" + expense.amount + "\tX");
-            } else {
-                System.out.println(expenseName + "\t" + expense.amount);
-            }
+            printExpense(expense);
         }
 
         System.out.println("Meal expenses: " + mealExpenses);
         System.out.println("Total expenses: " + total);
+    }
+
+    private void printExpense(Expense expense) {
+        String expenseName = getExpenseName(expense.type);
+
+        if (isMealOverLimit(expense)) {
+            System.out.println(expenseName + "\t" + expense.amount + "\tX");
+        } else {
+            System.out.println(expenseName + "\t" + expense.amount);
+        }
     }
 
     private String getExpenseName(ExpenseType type) {
