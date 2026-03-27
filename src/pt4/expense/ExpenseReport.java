@@ -12,33 +12,33 @@ public class ExpenseReport {
         System.out.println("Expenses " + new Date());
 
         for (Expense expense : expenses) {
-            if (expense.type == ExpenseType.DINNER || expense.type == ExpenseType.BREAKFAST) {
-                mealExpenses += expense.amount;
-            }
+            mealExpenses += (expense.type == ExpenseType.DINNER || expense.type == ExpenseType.BREAKFAST) ? expense.amount : 0;
+            total += expense.amount;
 
-            String expenseName = getExpense(expense.type);
+            String expenseName = getExpenseName(expense.type);
 
-            if (expense.type == ExpenseType.DINNER
-                    && expense.amount > 5000
-                    || expense.type == ExpenseType.BREAKFAST && expense.amount > 1000) {
+            if (isMealOverLimit(expense)) {
                 System.out.println(expenseName + "\t" + expense.amount + "\tX");
             } else {
                 System.out.println(expenseName + "\t" + expense.amount);
             }
-
-            total += expense.amount;
         }
 
         System.out.println("Meal expenses: " + mealExpenses);
         System.out.println("Total expenses: " + total);
     }
 
-    private String getExpense(ExpenseType type) {
+    private String getExpenseName(ExpenseType type) {
         switch (type) {
             case DINNER: return "Dinner";
             case BREAKFAST: return "Breakfast";
             case CAR_RENTAL: return "Car Rental";
             default: return "";
         }
+    }
+
+    private boolean isMealOverLimit(Expense expense) {
+        return (expense.type == ExpenseType.DINNER && expense.amount > 5000)
+                || (expense.type == ExpenseType.BREAKFAST && expense.amount > 1000);
     }
 }
