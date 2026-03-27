@@ -16,9 +16,7 @@ public class StatementPrinter {
         for (var perf : invoice.performances) {
             var play = plays.get(perf.playID);
             var thisAmount = calculateAmount(perf, play);
-
-            volumeCredits += Math.max(perf.audience - 30, 0);
-            if ("comedy".equals(play.type)) volumeCredits += Math.floor(perf.audience / 5);
+            volumeCredits += calculateVolumeCredits(perf, play);
 
             result += String.format("  %s: %s (%s seats)\n", play.name, frmt.format(thisAmount / 100), perf.audience);
             totalAmount += thisAmount;
@@ -49,6 +47,12 @@ public class StatementPrinter {
                 throw new Error("unknown type: " + play.type);
         }
         return thisAmount;
+    }
+
+    private int calculateVolumeCredits(Performance perf, Play play) {
+        int credits = Math.max(perf.audience - 30, 0);
+        if ("comedy".equals(play.type)) credits += Math.floor(perf.audience / 5);
+        return credits;
     }
 
 }
